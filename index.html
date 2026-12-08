@@ -18,7 +18,7 @@
    LAYOUT: uma coluna estreita centralizada, botões empilhados, grupo em destaque. */
 :root{color-scheme:dark;--bg:#080808;--bg2:#111111;--g1:#1A1A1A;--gold:#C8A45D;--gold2:#E3C98F;--green:#00C087;--ink:#F2EFE8;--mute:#A7A39A}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;background:radial-gradient(80% 50% at 50% 0%,rgba(200,164,93,.13),transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100svh;background:#050a08;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .page{max-width:460px;margin:0 auto;padding:20px 18px 32px}
@@ -26,8 +26,42 @@ a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in{opacity:1;transform:none}}
 </style>
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(70% 45% at 50% -5%,rgba(0,192,135,.22),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(200,164,93,.16),transparent 70%),radial-gradient(50% 35% at 0% 60%,rgba(0,192,135,.10),transparent 70%),linear-gradient(180deg,#06100c,#050a08 45%,#070707)}
+.bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,192,135,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,192,135,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(90% 70% at 50% 40%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(90% 70% at 50% 40%,#000 30%,transparent 85%)}
+.bg .candles{position:absolute;left:0;top:14%;height:46%;width:200%;display:flex;opacity:.42;animation:slide 60s linear infinite;mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent)}
+.bg .candles svg{flex:none;width:50%;height:100%}
+@keyframes slide{to{transform:translateX(-50%)}}
+.bg .trend{position:absolute;left:0;right:0;bottom:0;height:42%;width:100%}
+.bg .trend .ln{fill:none;stroke:#00C087;stroke-width:2.5;filter:drop-shadow(0 0 8px rgba(0,192,135,.8));stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.5s .3s cubic-bezier(.4,0,.2,1) forwards}
+.bg .trend .dot{fill:#00C087;opacity:0;animation:fade .6s 3.6s forwards}
+.bg .trend .dot2{fill:none;stroke:#00C087;opacity:0;transform-box:fill-box;transform-origin:center;animation:ping 2.4s 3.8s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes ping{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 14s ease-in-out infinite alternate}
+.bg .o1{width:280px;height:280px;background:rgba(0,192,135,.28);top:-60px;left:-80px}
+.bg .o2{width:240px;height:240px;background:rgba(200,164,93,.22);bottom:8%;right:-90px;animation-duration:18s}
+@keyframes float{to{transform:translate(40px,60px)}}
+.bg .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.7))}
+.lk,.team{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.lk{background:rgba(17,22,20,.62)!important;border-color:rgba(255,255,255,.08)}
+.lk.start{background:linear-gradient(135deg,rgba(200,164,93,.2),rgba(17,22,20,.6) 60%)!important;border-color:rgba(200,164,93,.55)}
+.team{background:radial-gradient(90% 80% at 50% 0%,rgba(200,164,93,.22),transparent 70%),rgba(15,18,17,.7)!important}
+</style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="grid"></div>
+  <div class="candles" id="candles"></div>
+  <svg class="trend" viewBox="0 0 400 200" preserveAspectRatio="none">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00C087" stop-opacity=".35"/><stop offset="1" stop-color="#00C087" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 170 L40 168 L75 150 L110 140 L140 146 L175 120 L210 122 L240 104 L275 110 L310 84 L345 92 L400 52 L400 200 L0 200Z" fill="url(#ga)"/>
+    <path class="ln" d="M0 170 L40 168 L75 150 L110 140 L140 146 L175 120 L210 122 L240 104 L275 110 L310 84 L345 92 L400 52" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="vig"></div>
+</div>
 <main class="page">
 
 <style>
@@ -123,6 +157,19 @@ footer p{margin:0 0 6px}
 </footer>
 
 </main>
-<script>{document.getElementById('yr').textContent=new Date().getFullYear();}</script>
+<script>{
+document.getElementById('yr').textContent=new Date().getFullYear();
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const n=28,w=400/n;let p=120,out='';
+for(let i=0;i<n;i++){
+  const o=p;let c=Math.max(25,Math.min(175,o+(r()-.42)*34));
+  if(i>n-8)c+=(120-c)*.4;
+  const hi=Math.min(o,c)-r()*14,lo=Math.max(o,c)+r()*14,up=c<o,x=i*w+w/2,col=up?'#00C087':'#C8A45D';
+  out+=`<line x1="${x}" x2="${x}" y1="${hi.toFixed(1)}" y2="${lo.toFixed(1)}" stroke="${col}" stroke-width="1"/><rect x="${(x-w*.3).toFixed(1)}" y="${Math.min(o,c).toFixed(1)}" width="${(w*.6).toFixed(1)}" height="${Math.max(2,Math.abs(c-o)).toFixed(1)}" rx="1.5" fill="${col}"/>`;
+  p=c;
+}
+const svg=`<svg viewBox="0 0 400 200" preserveAspectRatio="none">${out}</svg>`;
+document.getElementById('candles').innerHTML=svg+svg;
+}</script>
 </body>
 </html>
